@@ -7,18 +7,18 @@
   <meta name="description" content="Five machines, five looks. A fictional streetwear label run out of a 24-hour coin laundry. A Perigee concept demo.">
   <meta name="theme-color" content="#e8e6e1">
   <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/crew/01.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/big-shoulders-display-latin-800-normal.woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js', 'js3', 'on-film');</script>
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
 </head>
 <body>
   <a class="skip" href="#rack">Skip to the rack</a>
 
   <header class="bar">
-    <a class="mark" href="#floor" aria-label="COIN DROP, back to the machines">COIN DROP</a>
+    <a class="mark" href="#top" aria-label="COIN DROP, back to the start">COIN DROP</a>
     <nav class="nav" aria-label="Sections">
       <a href="#floor">Machines</a>
       <a href="#rack">Rack</a>
@@ -30,12 +30,31 @@
   </header>
 
   <main id="top">
+    <!-- Before anything else: one coin, all five machines -->
+    <section class="reel" id="reel" aria-label="A coin goes in and the camera goes through all five machines">
+      <div class="stage">
+        <canvas id="film" aria-hidden="true"></canvas>
+        <div class="cue open" data-from="-1" data-to="1.3">
+          <h1 class="floor-title">New drop every spin.</h1>
+          <p class="lede">A clothing label that lives in a coin laundry. Put one in and get inside.</p>
+          <button type="button" class="btn btn-primary" id="play">Drop a coin</button>
+        </div>
+        <div class="cue say" data-from="7.9" data-to="9.1"><p class="say-name">Cold Wash</p><p>Washed denim, worn in from the first day.</p></div>
+        <div class="cue say" data-from="10.3" data-to="11.5"><p class="say-name">Heavy Duty</p><p>Canvas workwear with pockets for everything you carry.</p></div>
+        <div class="cue say" data-from="12.7" data-to="13.9"><p class="say-name">Delicates</p><p>Mohair, satin and chunky knits. No rush.</p></div>
+        <div class="cue say" data-from="15.1" data-to="16.3"><p class="say-name">Tumble Dry</p><p>Puffers and fleece for the walk home at 3 am.</p></div>
+        <div class="cue say" data-from="17.5" data-to="18.7"><p class="say-name">Permanent Press</p><p>Tailoring with a crease that stays put.</p></div>
+        <p class="cue say last" data-from="22.3" data-to="30"><span class="say-name">Still open.</span></p>
+        <div class="deck"><button type="button" class="btn btn-quiet" id="stop" hidden>Stop here</button></div>
+      </div>
+    </section>
+
     <!-- Act 1: the floor -->
     <section class="floor" id="floor" aria-labelledby="floor-title">
       <div class="floor-head wrap">
-        <h1 class="floor-title" id="floor-title">New drop every spin.</h1>
+        <h2 class="floor-title" id="floor-title">Pick your load.</h2>
         <div class="floor-intro">
-          <p class="lede">Five machines, five looks. Pick a load and watch it spin.</p>
+          <p class="lede">Five machines, five looks. Open one and shop what comes out.</p>
           <a class="btn btn-primary" id="start" href="#list">Open machine 01</a>
         </div>
       </div>
@@ -165,7 +184,7 @@
     </div>
     <div class="foot-row wrap">
       <p class="foot-mark">COIN DROP</p>
-      <p class="foot-credit">A <a href="https://perigeeweb.com">Perigee</a> concept demo. Photos are AI generated with Google Flow.</p>
+      <p class="foot-credit">A <a href="https://perigeeweb.com">Perigee</a> concept demo. The laundry is drawn by code; photos are AI generated with Google Flow.</p>
     </div>
   </footer>
 
@@ -174,5 +193,10 @@
   <script src="floor.js"></script>
   <script src="rack.js"></script>
   <script src="ticket.js"></script>
+  <script>window.LOADS = LOADS;</script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="module">
+    import('./film.js');
+  </script>
 </body>
 </html>

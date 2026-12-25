@@ -1,6 +1,13 @@
 /* Hallmark · custom: COIN DROP · a streetwear label run out of a 24-hour coin laundry · shape: three acts on one floor (the machines, the rack, the ticket) · genre: editorial · theme: custom · job: pick a load, see its pieces, take the ticket · nav: wordmark, two anchors, the hours and the ticket button on a frosted bar · footer: a slow ticker over one credit line · hero: five portholes on a tiled floor under a signage headline · imagery: AI crew photos shot from overhead and AI garment cut-outs, in swappable slots · signature: the porthole iris into a load and the drum spin between loads · posture: pale laundromat, one amber LED signal · surface: tinted · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: S, the rack and the ticket carry the laundromat idea so far that size and price sit small; R, the page runs on placeholders until the photos land */
 
+@font-face { font-family: "Big Shoulders Display"; font-weight: 700; src: url("assets/fonts/big-shoulders-display-latin-700-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 800; src: url("assets/fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url("assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; src: url("assets/fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 500; src: url("assets/fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 600; src: url("assets/fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); font-display: swap; }
 :root {
   /* floor and paper: --stage matches the floor in the crew photos */
   --stage: #e8e6e1;
@@ -553,3 +560,16 @@ ul, ol { list-style: none; }
   .ticker-track { animation: none; flex-wrap: wrap; width: auto; }
   .machine:hover, .machine:hover .m-door { transform: none; }
 }
+
+/* ---------- the film: one coin, five machines ---------- */
+.reel { position: relative; display: none; } .js3 .reel { display: block; height: 5600svh; }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 460px; overflow: hidden; background: #0a0b0d url("poster.jpg") center / cover no-repeat; isolation: isolate; } @media (max-width: 700px) and (orientation: portrait) { .stage { background-image: url("poster-m.jpg"); } }
+#film { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 900ms ease; } .live #film { opacity: 1; }
+.cue { position: absolute; z-index: 2; left: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); right: var(--gutter); opacity: 0; visibility: hidden; color: #fdfbf5; text-shadow: 0 0 1.2em rgb(10 11 13 / .75), 0 0 .3em rgb(10 11 13 / .6); transition: opacity 400ms ease, visibility 0s linear 400ms; pointer-events: none; }
+.cue.on { opacity: 1; visibility: visible; transition: opacity 600ms ease, visibility 0s; } .cue.on .btn { pointer-events: auto; }
+.open { bottom: clamp(2rem, 8svh, 5.5rem); display: grid; gap: 1rem; justify-items: start; max-width: 34rem; } .open .floor-title { color: inherit; max-width: 4.2em; } .open .lede { color: inherit; max-width: 26em; } .open .btn { text-shadow: none; }
+.say { bottom: clamp(2rem, 9svh, 6rem); max-width: min(27rem, calc(100% - 2 * var(--gutter))); font-size: 1.1875rem; } .say p { margin: 0; } .say .say-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 6.4vw, 6.5rem); line-height: .92; margin-bottom: .12em; }
+.deck { position: absolute; z-index: 4; left: var(--gutter); top: calc(var(--bar-h, 64px) + 1rem); }
+.bar { transition: background-color 300ms ease, color 300ms ease; } .on-film .bar { background: transparent; border-color: transparent; color: #fdfbf5; text-shadow: 0 0 1em rgb(10 11 13 / .7); } .on-film .nav a, .on-film .bar-hours { color: inherit; } .on-film .ticket-btn { text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { #film, .cue { transition-duration: 1ms !important; } }
+.stage::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0 0; height: 46%; pointer-events: none; background: linear-gradient(to top, rgb(10 11 13 / .55), rgb(10 11 13 / 0)); }
